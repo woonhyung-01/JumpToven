@@ -2432,6 +2432,9 @@ MonoBehaviour:
   statusText: {fileID: 0}
   toggleKey: 27
   fallbackToggleKey: 282
+  gameplaySubPanel: {fileID: 898394672}
+  multiplayerSubPanel: {fileID: 1772830652}
+  optionsSubPanel: {fileID: 575110010}
 --- !u!114 &782514269
 MonoBehaviour:
   m_ObjectHideFlags: 0

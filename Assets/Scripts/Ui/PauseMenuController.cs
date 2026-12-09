@@ -19,6 +19,12 @@ namespace JumpToven.UI
         [SerializeField] private KeyCode toggleKey = KeyCode.Escape;
         [SerializeField] private KeyCode fallbackToggleKey = KeyCode.F1;
 
+        [Header("Pre-Game Menu Panels")]
+        [SerializeField] private GameObject gameplaySubPanel;
+        [SerializeField] private GameObject multiplayerSubPanel;
+        [SerializeField] private GameObject optionsSubPanel;
+
+
         public bool IsPaused => pauseMenuPanel != null && pauseMenuPanel.activeSelf;
 
         private void Start()
@@ -29,10 +35,22 @@ namespace JumpToven.UI
             }
         }
 
+        private bool IsAnyPreGameMenuOpen()
+        {
+            return (titleRootPanel != null && titleRootPanel.activeSelf) ||
+                   (gameplaySubPanel != null && gameplaySubPanel.activeSelf) ||
+                   (multiplayerSubPanel != null && multiplayerSubPanel.activeSelf) ||
+                   (optionsSubPanel != null && optionsSubPanel.activeSelf);
+        }
+
         private void Update()
         {
-            // 타이틀 화면이 켜져 있을 때는 일시정지 메뉴를 열지 않음
-            if (titleRootPanel != null && titleRootPanel.activeSelf)
+            if (IsAnyPreGameMenuOpen())
+            {
+                return;
+            }
+
+            if (GameRoundManager.Instance == null || GameRoundManager.Instance.CurrentPhase == MatchPhase.RoundEnd)
             {
                 return;
             }
